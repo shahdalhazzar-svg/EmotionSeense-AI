@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmotionSense AI | Dashboard</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/workspace.css">
+    <script>
+    (function(){try{var u=JSON.parse(sessionStorage.getItem('emotionSenseUser')||'null'),s=u&&u.id!==undefined&&u.id!==null&&u.id!==''?'_'+u.id:'';var l=localStorage.getItem('emotionSenseLanguage'+s),t=localStorage.getItem('emotionSenseTheme'+s),d=document.documentElement;d.dataset.theme=t==='dark'?'dark':'light';d.lang=l==='ar'?'ar':'en';d.dir=d.lang==='ar'?'rtl':'ltr';}catch(e){var d=document.documentElement;d.dataset.theme='light';d.lang='en';d.dir='ltr';}})();
+    </script>
+</head>
+
+<body data-page="dashboard" class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+<a href="dashboard.html" class="dashboard-brand"><span class="brand-mark">E</span><span><strong>EmotionSense</strong><small>AI PLATFORM</small></span></a>
+<div class="sidebar-section-label" data-i18n="workspace">WORKSPACE</div><nav class="sidebar-nav"><a href="dashboard.html" class="nav-link active"><span class="nav-icon">⌂</span><span data-i18n="dashboard">Dashboard</span></a><a href="analysis.html" class="nav-link "><span class="nav-icon">✧</span><span data-i18n="textAnalysis">Text Analysis</span></a><a href="bulk-analysis.html" class="nav-link "><span class="nav-icon">▤</span><span data-i18n="batchAnalysis">Batch Analysis</span></a><a href="analytics.html" class="nav-link "><span class="nav-icon">◫</span><span data-i18n="analytics">Analytics</span></a><a href="analysis_history.html" class="nav-link "><span class="nav-icon">◷</span><span data-i18n="history">Analysis History</span></a><a href="reports.html" class="nav-link "><span class="nav-icon">▧</span><span data-i18n="reports">Reports</span></a><a href="profile.html" class="nav-link "><span class="nav-icon">◉</span><span data-i18n="profile">Profile</span></a></nav>
+<div class="sidebar-section-label settings-label" data-admin-section hidden data-i18n="adminSection">ADMINISTRATION</div><nav class="sidebar-nav"><a href="users_management.html" class="nav-link" data-admin-only hidden><span class="nav-icon">♙</span><span data-i18n="adminUsers">Users Management</span></a><a href="datasets_management.html" class="nav-link" data-admin-only hidden><span class="nav-icon">▦</span><span data-i18n="adminDatasets">Datasets</span></a><a href="model_center.html" class="nav-link" data-admin-only hidden><span class="nav-icon">✧</span><span data-i18n="adminModels">Model Center</span></a><a href="activity_logs.html" class="nav-link" data-admin-only hidden><span class="nav-icon">◷</span><span data-i18n="adminActivity">Activity Logs</span></a></nav>
+<div class="sidebar-section-label settings-label" data-i18n="preferences">PREFERENCES</div><nav class="sidebar-nav"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span><span data-i18n="settings">Settings</span></a></nav>
+<div class="sidebar-bottom"><div class="sidebar-user"><div class="user-avatar" data-avatar>N</div><div class="user-details"><strong data-user-name>Account</strong><small data-user-role>Analyst</small></div></div><button class="signout-link" type="button" data-logout>↪ <span data-i18n="signOut">Sign Out</span></button></div>
+</aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <div class="topbar-heading">
+                <p class="page-eyebrow" data-i18n="overview">OVERVIEW</p>
+                <h1 data-i18n="dashboard">Dashboard</h1>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="topbar-button"
+                        type="button"
+                        data-language-toggle>
+                    العربية
+                </button>
+
+                <button type="button"
+                        class="topbar-button theme-toggle"
+                        data-theme-toggle>
+                    ☾
+                </button>
+
+                <div class="topbar-avatar" data-avatar>N</div>
+
+            </div>
+        </header>
+
+        <section class="welcome-section">
+
+            <div class="welcome-copy">
+
+                <span class="welcome-label" data-i18n="welcomeLabel">
+                    YOUR EMOTIONAL INSIGHTS
+                </span>
+
+                <h2 data-i18n="welcomeTitle">
+                    Understand the emotions<br>behind every word.
+                </h2>
+
+                <p data-i18n="welcomeDescription">
+                    Explore your text analysis activity and discover
+                    meaningful emotional patterns.
+                </p>
+
+                <a href="analysis.html" class="primary-button" dir="auto">
+                    <span class="button-icon">＋</span>
+                    <span class="button-text" data-i18n="startAnalysis">
+                        Start New Analysis
+                    </span>
+                    <span class="button-arrow" aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+            <div class="welcome-decoration" aria-hidden="true">
+                <div class="decoration-orbit orbit-one"></div>
+                <div class="decoration-orbit orbit-two"></div>
+                <div class="decoration-core">✦</div>
+                <span class="decoration-dot dot-one"></span>
+                <span class="decoration-dot dot-two"></span>
+                <span class="decoration-dot dot-three"></span>
+            </div>
+
+        </section>
+
+        <section class="workspace-card admin-overview" id="adminOverview" data-admin-only hidden>
+            <div class="card-heading">
+                <div>
+                    <span class="eyebrow" data-i18n="adminSection">ADMINISTRATION</span>
+                    <h2 data-i18n="adminOverviewTitle">Administrator overview</h2>
+                    <p data-i18n="adminOverviewHint">Workspace-wide counts from your administration pages.</p>
+                </div>
+            </div>
+            <div class="admin-overview-grid">
+                <div class="report-stat"><span data-i18n="adminUsersCount">Accounts</span><strong id="adminUsersCount">—</strong></div>
+                <div class="report-stat"><span data-i18n="adminDatasetsCount">Datasets</span><strong id="adminDatasetsCount">—</strong></div>
+                <div class="report-stat"><span data-i18n="adminTrainingCount">Training jobs</span><strong id="adminTrainingCount">—</strong></div>
+                <div class="report-stat"><span data-i18n="adminActivityCount">Activity events</span><strong id="adminActivityCount">—</strong></div>
+            </div>
+            <div class="admin-overview-links">
+                <a class="button button-secondary" href="users_management.html" data-i18n="adminUsers">Users Management</a>
+                <a class="button button-secondary" href="datasets_management.html" data-i18n="adminDatasets">Datasets</a>
+                <a class="button button-secondary" href="model_center.html" data-i18n="adminModels">Model Center</a>
+                <a class="button button-secondary" href="activity_logs.html" data-i18n="adminActivity">Activity Logs</a>
+            </div>
+            <ul class="admin-recent-events" id="adminRecentEvents"></ul>
+        </section>
+
+        <section class="stats-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="glance">At a glance</h2>
+                    <p data-i18n="overviewSubtitle">Your analysis overview</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-icon lavender">▤</span>
+                        <span class="stat-caption" data-i18n="allTime">ALL TIME</span>
+                    </div>
+                    <p class="stat-label" data-i18n="totalAnalyses">Total Analyses</p>
+                    <h3>0</h3>
+                    <p class="stat-note" data-i18n="noAnalyses">No analyses yet</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-icon lavender">⌕</span>
+                        <span class="stat-caption" data-i18n="allTime">ALL TIME</span>
+                    </div>
+                    <p class="stat-label" data-i18n="textsAnalyzed">Texts Analyzed</p>
+                    <h3>0</h3>
+                    <p class="stat-note" data-i18n="waitingText">
+                        Waiting for your first text
+                    </p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-icon peach">♡</span>
+                        <span class="stat-caption" data-i18n="mostCommon">MOST COMMON</span>
+                    </div>
+                    <p class="stat-label" data-i18n="topEmotion">Top Emotion</p>
+                    <h3 class="stat-empty">—</h3>
+                    <p class="stat-note" data-i18n="unavailable">Not available yet</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-icon blue">◉</span>
+                        <span class="stat-caption" data-i18n="average">AVERAGE</span>
+                    </div>
+                    <p class="stat-label" data-i18n="confidence">Average Confidence</p>
+                    <h3 class="stat-empty">—</h3>
+                    <p class="stat-note" data-i18n="noPrediction">No prediction data</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="dashboard-content-grid">
+
+            <article class="content-card distribution-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2 data-i18n="distribution">Emotion Distribution</h2>
+                        <p data-i18n="detectedEmotions">
+                            Overview of detected emotions
+                        </p>
+                    </div>
+                    <span class="card-menu">···</span>
+                </div>
+
+                <div class="empty-chart">
+                    <div class="empty-chart-icon">◌</div>
+                    <h3 data-i18n="noData">No data to display</h3>
+                    <p data-i18n="chartEmpty">
+                        Your emotion distribution will appear here
+                        after your first analysis.
+                    </p>
+                </div>
+
+                <div class="emotion-legend">
+                    <span><i class="legend-dot joy"></i><span data-i18n="joy">Joy</span></span>
+                    <span><i class="legend-dot sadness"></i><span data-i18n="sadness">Sadness</span></span>
+                    <span><i class="legend-dot anger"></i><span data-i18n="anger">Anger</span></span>
+                    <span><i class="legend-dot fear"></i><span data-i18n="fear">Fear</span></span>
+                    <span><i class="legend-dot surprise"></i><span data-i18n="surprise">Surprise</span></span>
+                    <span><i class="legend-dot neutral"></i><span data-i18n="neutral">Neutral</span></span>
+                </div>
+
+            </article>
+
+            <article class="content-card quick-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2 data-i18n="quickActions">Quick Actions</h2>
+                        <p data-i18n="continueWorking">Continue working</p>
+                    </div>
+                </div>
+
+                <a href="analysis.html" class="quick-action">
+                    <span class="quick-action-icon lavender">⌕</span>
+                    <span>
+                        <strong data-i18n="analyzeText">Analyze a Text</strong>
+                        <small data-i18n="analyzeTextDesc">
+                            Detect emotions in a sentence
+                        </small>
+                    </span>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+                <a href="bulk-analysis.html" class="quick-action">
+                    <span class="quick-action-icon lavender">▤</span>
+                    <span>
+                        <strong data-i18n="batchAnalysis">Batch Analysis</strong>
+                        <small data-i18n="batchAnalysisDesc">
+                            Analyze multiple texts
+                        </small>
+                    </span>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+                <a href="analytics.html" class="quick-action">
+                    <span class="quick-action-icon peach">◫</span>
+                    <span>
+                        <strong data-i18n="viewAnalytics">View Analytics</strong>
+                        <small data-i18n="viewAnalyticsDesc">
+                            Explore analysis insights
+                        </small>
+                    </span>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+            </article>
+
+        </section>
+
+        <section class="content-card recent-card">
+
+            <div class="card-heading recent-heading">
+                <div>
+                    <h2 data-i18n="recentAnalyses">Recent Analyses</h2>
+                    <p data-i18n="recentSubtitle">
+                        Your latest text analysis activity
+                    </p>
+                </div>
+
+                <a href="analysis_history.html" class="text-link">
+                    <span data-i18n="viewHistory">View History</span> →
+                </a>
+            </div>
+
+            <div class="table-scroll">
+                <table class="recent-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="tableText">TEXT</th>
+                            <th data-i18n="tableEmotion">EMOTION</th>
+                            <th data-i18n="tableConfidence">CONFIDENCE</th>
+                            <th data-i18n="tableDate">DATE</th>
+                            <th data-i18n="tableStatus">STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty-table">
+                                    <span>▤</span>
+                                    <strong data-i18n="emptyHistory">No analyses yet</strong>
+                                    <small data-i18n="emptyHistoryDesc">
+                                        Your recent activity will appear here.
+                                    </small>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <span>© 2026 EmotionSense AI</span>
+            <span data-i18n="footerTagline">
+                Intelligent insights. Meaningful understanding.
+            </span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/services/api.js"></script>
+    <script src="../js/utils/translations.js"></script>
+    <script src="../js/utils/preferences.js"></script>
+<script src="../js/language.js"></script>
+<script src="../js/theme.js"></script>
+
+<script src="../js/app-pages.js"></script>
+</body>
+</html>

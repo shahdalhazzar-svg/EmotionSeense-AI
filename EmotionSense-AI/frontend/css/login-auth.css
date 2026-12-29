@@ -1,0 +1,326 @@
+
+/* =========================================
+   EMOTIONSENSE AI - LOGIN AUTH FIX
+   LTR + RTL + RESPONSIVE
+========================================= */
+
+/* Top bar */
+
+.login-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    direction: ltr;
+    margin-bottom: 35px;
+}
+
+.login-topbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+}
+
+.login-tools {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-shrink: 0;
+    direction: ltr;
+}
+
+.login-tools button {
+    flex-shrink: 0;
+}
+
+/* Password field */
+
+.password-field {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+#loginForm .password-field input {
+    display: block;
+    width: 100%;
+    padding-inline-end: 75px;
+    margin: 0;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 12px;
+    transform: translateY(-50%);
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 42px;
+    margin: 0 !important;
+    padding: 6px !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: var(--accent) !important;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: none !important;
+}
+
+.password-toggle:hover {
+    opacity: .75;
+    transform: translateY(-50%) !important;
+}
+
+/* Login options */
+
+#loginForm .login-options {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin: 8px 0 12px;
+    direction: inherit;
+}
+
+#loginForm .remember-option {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    width: auto;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 400;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#loginForm .remember-option input[type="checkbox"] {
+    display: inline-block;
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+#loginForm .remember-option span {
+    display: inline-block;
+}
+
+/* Forgot password */
+
+#loginForm .text-link {
+    display: inline-block;
+    width: auto;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0;
+    background: transparent !important;
+    color: var(--accent) !important;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: end;
+    cursor: pointer;
+    box-shadow: none !important;
+}
+
+#loginForm .text-link:hover {
+    text-decoration: underline;
+    transform: none !important;
+    opacity: 1;
+}
+
+/* Validation messages */
+
+#loginForm .form-message {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 10px;
+    padding: 11px 13px;
+    border: 0;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: start;
+}
+
+#loginForm .form-message[hidden] {
+    display: none;
+}
+
+#loginForm .form-message.error {
+    color: #A33B45;
+    background: #FCEBED;
+}
+
+#loginForm .form-message.info {
+    color: #66517E;
+    background: #F0EAF6;
+}
+
+/* Sign in button */
+
+#loginForm .signin-button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    margin: 12px 0 0;
+    padding: 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, opacity .2s;
+}
+
+#loginForm .signin-button:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+.button-arrow {
+    display: inline-block;
+    line-height: 1;
+    direction: ltr;
+}
+
+html[dir="rtl"] .button-arrow {
+    transform: rotate(180deg);
+}
+
+/* Create account */
+
+.signup-prompt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.signup-prompt a {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.signup-prompt a:hover {
+    text-decoration: underline;
+}
+
+/* RTL alignment */
+
+html[dir="rtl"] .login-card {
+    text-align: right;
+}
+
+html[dir="rtl"] .login-heading,
+html[dir="rtl"] #loginForm > label,
+html[dir="rtl"] #loginForm input:not([type="checkbox"]),
+html[dir="rtl"] #loginForm .form-message {
+    text-align: right;
+}
+
+html[dir="rtl"] #loginForm .login-options {
+    direction: rtl;
+}
+
+html[dir="rtl"] #loginForm .remember-option {
+    direction: rtl;
+}
+
+html[dir="rtl"] #loginForm .text-link {
+    text-align: left;
+}
+
+html[dir="rtl"] .signup-prompt {
+    direction: rtl;
+}
+
+/* Dark theme */
+
+html[data-theme="dark"] #loginForm .form-message.error {
+    color: #FFC5CB;
+    background: #482B34;
+}
+
+html[data-theme="dark"] #loginForm .form-message.info {
+    color: #E4D4F3;
+    background: #393044;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .login-topbar {
+        gap: 8px;
+        margin-bottom: 30px;
+    }
+
+    .login-tools {
+        gap: 6px;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+
+    #loginForm .login-options {
+        gap: 8px;
+    }
+
+    #loginForm .remember-option,
+    #loginForm .text-link {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 360px) {
+    .login-topbar .brand {
+        gap: 7px;
+    }
+
+    .login-topbar .brand h2 {
+        font-size: 13px;
+    }
+
+    .login-tools {
+        gap: 4px;
+    }
+
+    #loginForm .login-options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmotionSense AI | Bulk Analysis</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/workspace.css">
+    <link rel="stylesheet" href="../css/bulk-analysis.css">
+    <script>
+    (function(){try{var u=JSON.parse(sessionStorage.getItem('emotionSenseUser')||'null'),s=u&&u.id!==undefined&&u.id!==null&&u.id!==''?'_'+u.id:'';var l=localStorage.getItem('emotionSenseLanguage'+s),t=localStorage.getItem('emotionSenseTheme'+s),d=document.documentElement;d.dataset.theme=t==='dark'?'dark':'light';d.lang=l==='ar'?'ar':'en';d.dir=d.lang==='ar'?'rtl':'ltr';}catch(e){var d=document.documentElement;d.dataset.theme='light';d.lang='en';d.dir='ltr';}})();
+    </script>
+</head>
+
+<body class="dashboard-page bulk-page" data-page="batch">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+<a href="dashboard.html" class="dashboard-brand"><span class="brand-mark">E</span><span><strong>EmotionSense</strong><small>AI PLATFORM</small></span></a>
+<div class="sidebar-section-label" data-i18n="workspace">WORKSPACE</div><nav class="sidebar-nav"><a href="dashboard.html" class="nav-link "><span class="nav-icon">⌂</span><span data-i18n="dashboard">Dashboard</span></a><a href="analysis.html" class="nav-link "><span class="nav-icon">✧</span><span data-i18n="textAnalysis">Text Analysis</span></a><a href="bulk-analysis.html" class="nav-link "><span class="nav-icon">▤</span><span data-i18n="batchAnalysis">Batch Analysis</span></a><a href="analytics.html" class="nav-link "><span class="nav-icon">◫</span><span data-i18n="analytics">Analytics</span></a><a href="analysis_history.html" class="nav-link "><span class="nav-icon">◷</span><span data-i18n="history">Analysis History</span></a><a href="reports.html" class="nav-link "><span class="nav-icon">▧</span><span data-i18n="reports">Reports</span></a><a href="profile.html" class="nav-link "><span class="nav-icon">◉</span><span data-i18n="profile">Profile</span></a></nav>
+<div class="sidebar-section-label settings-label" data-admin-section hidden data-i18n="adminSection">ADMINISTRATION</div><nav class="sidebar-nav"><a href="users_management.html" class="nav-link" data-admin-only hidden><span class="nav-icon">♙</span><span data-i18n="adminUsers">Users Management</span></a><a href="datasets_management.html" class="nav-link" data-admin-only hidden><span class="nav-icon">▦</span><span data-i18n="adminDatasets">Datasets</span></a><a href="model_center.html" class="nav-link" data-admin-only hidden><span class="nav-icon">✧</span><span data-i18n="adminModels">Model Center</span></a><a href="activity_logs.html" class="nav-link" data-admin-only hidden><span class="nav-icon">◷</span><span data-i18n="adminActivity">Activity Logs</span></a></nav>
+<div class="sidebar-section-label settings-label" data-i18n="preferences">PREFERENCES</div><nav class="sidebar-nav"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span><span data-i18n="settings">Settings</span></a></nav>
+<div class="sidebar-bottom"><div class="sidebar-user"><div class="user-avatar" data-avatar>N</div><div class="user-details"><strong data-user-name>Account</strong><small data-user-role>Analyst</small></div></div><button class="signout-link" type="button" data-logout>↪ <span data-i18n="signOut">Sign Out</span></button></div>
+</aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <div class="topbar-heading">
+                <p class="page-eyebrow" data-i18n="batchEyebrow">
+                    MULTIPLE TEXT ANALYSIS
+                </p>
+
+                <h1 data-i18n="batchPageTitle">
+                    Batch Analysis
+                </h1>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="topbar-button"
+                        type="button"
+                        data-language-toggle>
+                    العربية
+                </button>
+
+                <button type="button"
+                        class="topbar-button theme-toggle"
+                        data-theme-toggle>
+                    ☾
+                </button>
+
+                <div class="topbar-avatar" data-avatar>N</div>
+
+            </div>
+        </header>
+
+        <section class="bulk-intro">
+            <div>
+                <h2 data-i18n="bulkWelcomeTitle">
+                    Analyze multiple texts at once.
+                </h2>
+
+                <p data-i18n="bulkWelcomeDescription">
+                    Upload a CSV or TXT file to prepare your texts
+                    for emotion analysis.
+                </p>
+            </div>
+        </section>
+
+        <section class="bulk-content">
+
+            <article class="content-card upload-card">
+
+                <div class="bulk-section-heading">
+                    <div>
+                        <h2 data-i18n="uploadFileTitle">
+                            Upload your file
+                        </h2>
+
+                        <p data-i18n="uploadFileDescription">
+                            Select a file containing the texts you want to analyze.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="upload-area" id="uploadArea">
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept=".csv,.txt,text/csv,text/plain"
+                        hidden
+                    >
+
+                    <div class="upload-icon">↑</div>
+
+                    <h3 data-i18n="dragDropTitle">
+                        Drag and drop your file here
+                    </h3>
+
+                    <p data-i18n="dragDropDescription">
+                        or browse files from your device
+                    </p>
+
+                    <button type="button"
+                            class="secondary-button"
+                            id="browseFileButton"
+                            data-i18n="browseFiles">
+                        Browse Files
+                    </button>
+
+                    <small data-i18n="supportedFormats">
+                        Supported formats: CSV and TXT
+                    </small>
+
+                </div>
+
+                <div class="selected-file" id="selectedFile" hidden>
+
+                    <div class="file-icon">▤</div>
+
+                    <div class="file-details">
+                        <strong id="fileName">filename.csv</strong>
+                        <small id="fileSize">0 KB</small>
+                    </div>
+
+                    <button type="button"
+                            class="remove-file-button"
+                            id="removeFileButton"
+                            aria-label="Remove file">
+                        ×
+                    </button>
+
+                </div>
+
+                <p class="upload-error" id="uploadError" role="alert" hidden></p>
+
+            </article>
+
+            <article class="content-card format-card">
+
+                <div class="bulk-section-heading">
+                    <div>
+                        <h2 data-i18n="fileFormatTitle">
+                            File requirements
+                        </h2>
+
+                        <p data-i18n="fileFormatDescription">
+                            Make sure your file follows these guidelines.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="format-guidelines">
+
+                    <div class="format-item">
+                        <span class="format-check">✓</span>
+                        <span data-i18n="formatRuleOne">
+                            Upload a CSV or TXT file.
+                        </span>
+                    </div>
+
+                    <div class="format-item">
+                        <span class="format-check">✓</span>
+                        <span data-i18n="formatRuleTwo">
+                            Each row should contain one text entry.
+                        </span>
+                    </div>
+
+                    <div class="format-item">
+                        <span class="format-check">✓</span>
+                        <span data-i18n="formatRuleThree">
+                            CSV files should include a text column.
+                        </span>
+                    </div>
+
+                    <div class="format-item">
+                        <span class="format-check">✓</span>
+                        <span data-i18n="formatRuleFour">
+                            Supported text languages: Arabic and English.
+                        </span>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <article class="content-card preview-card" id="previewCard" hidden>
+
+                <div class="bulk-section-heading preview-heading">
+
+                    <div>
+                        <h2 data-i18n="previewTitle">
+                            File preview
+                        </h2>
+
+                        <p id="previewDescription"
+                           data-i18n="previewDescription">
+                            Review the detected text entries.
+                        </p>
+                    </div>
+
+                    <span class="preview-count" id="previewCount">
+                        0
+                    </span>
+
+                </div>
+
+                <div class="csv-column-picker" id="csvColumnPicker" hidden><label for="textColumnSelect">Text column</label><select id="textColumnSelect"></select></div><div class="preview-table-wrapper">
+
+                    <table class="preview-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="previewNumber">#</th>
+                                <th data-i18n="previewText">Text</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="previewTableBody">
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <p class="preview-note" data-i18n="previewNote">
+                    This is a preview only. No AI predictions have been generated.
+                </p>
+
+            </article>
+
+            <div class="bulk-actions">
+
+                <button type="button"
+                        class="secondary-button"
+                        id="resetBulkButton"
+                        data-i18n="resetFile">
+                    Reset
+                </button>
+
+                <button type="button"
+                        class="primary-button"
+                        id="startBulkAnalysisButton"
+                        disabled>
+                    <span class="button-icon">✦</span>
+                    <span class="button-text" data-i18n="startBulkAnalysis">
+                        Start Analysis
+                    </span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </div>
+
+            <p class="bulk-status" id="bulkStatus" aria-live="polite"></p>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <span>© 2026 EmotionSense AI</span>
+
+            <span data-i18n="footerTagline">
+                Intelligent insights. Meaningful understanding.
+            </span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/services/api.js"></script>
+    <script src="../js/utils/translations.js"></script>
+    <script src="../js/utils/preferences.js"></script>
+<script src="../js/language.js"></script>
+<script src="../js/theme.js"></script>
+<script src="../js/pages/bulk-analysis.js"></script>
+
+    <script src="../js/app-pages.js"></script>
+</body>
+</html>
+

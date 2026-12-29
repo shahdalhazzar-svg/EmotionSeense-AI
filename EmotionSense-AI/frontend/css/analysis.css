@@ -1,0 +1,420 @@
+
+/* ========================================
+   EmotionSense AI - Text Analysis
+   Soft Premium Intelligence
+======================================== */
+
+/* ========== Main Layout ========== */
+
+.analysis-content {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 34px 36px 28px;
+    min-width: 0;
+}
+
+.analysis-intro {
+    margin-bottom: 28px;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #A58BBE;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.analysis-intro h2 {
+    max-width: 700px;
+    margin: 0 0 10px;
+    color: var(--text, #34463F);
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.analysis-intro p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--text-secondary, #85858D);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ========== Workspace ========== */
+
+.analysis-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.analysis-input-card,
+.analysis-result-card {
+    min-width: 0;
+    padding: 25px;
+    background: var(--surface, #FFFFFF);
+    border: 1px solid var(--border, #ECE9E6);
+    border-radius: 18px;
+    box-shadow: 0 5px 24px rgba(40, 35, 45, 0.035);
+}
+
+.card-heading,
+.result-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.card-heading h3,
+.result-heading h3 {
+    margin: 0 0 6px;
+    color: var(--text, #34463F);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.card-heading p,
+.result-heading p {
+    margin: 0;
+    color: var(--text-secondary, #85858D);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.input-language-label {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    color: #8F76AA;
+    background: #F1ECF6;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ========== Text Input ========== */
+
+.analysis-textarea {
+    display: block;
+    width: 100%;
+    min-height: 230px;
+    padding: 17px;
+    resize: vertical;
+    color: var(--text, #34463F);
+    background: var(--surface-soft, #FAF9F8);
+    border: 1px solid var(--border, #EAE7E4);
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.9;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.analysis-textarea::placeholder {
+    color: #A5A2A5;
+}
+
+.analysis-textarea:focus {
+    border-color: #A58BBE;
+    box-shadow: 0 0 0 3px rgba(165, 139, 190, 0.12);
+}
+
+.input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0 20px;
+    color: var(--text-secondary, #85858D);
+    font-size: 11px;
+}
+
+.clear-text-button {
+    padding: 5px 8px;
+    color: #9A83AE;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.clear-text-button:hover {
+    color: #75588F;
+}
+
+/* ========== Analyze Button ========== */
+
+.analysis-submit-button {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 18px;
+    color: #FFFFFF;
+    background: #9279AA;
+    border: 0;
+    border-radius: 11px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.analysis-submit-button:hover {
+    background: #806596;
+    transform: translateY(-2px);
+}
+
+.analysis-submit-button:active {
+    transform: translateY(0);
+}
+
+.analysis-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.analysis-submit-button .button-icon,
+.analysis-submit-button .button-arrow {
+    flex-shrink: 0;
+}
+
+/* ========== Result Card ========== */
+
+.result-status {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    color: #9A83AE;
+    background: #F1ECF6;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.result-empty {
+    display: flex;
+    min-height: 260px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 12px;
+    text-align: center;
+}
+
+.result-empty-icon {
+    display: flex;
+    width: 62px;
+    height: 62px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    color: #A58BBE;
+    background: #F1ECF6;
+    border-radius: 20px;
+    font-size: 27px;
+}
+
+.result-empty h4 {
+    margin: 0 0 8px;
+    color: var(--text, #34463F);
+    font-size: 16px;
+}
+
+.result-empty p {
+    max-width: 250px;
+    margin: 0;
+    color: var(--text-secondary, #85858D);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* ========== Result Output ========== */
+
+.result-output {
+    padding: 12px 0 5px;
+}
+
+.detected-emotion {
+    padding: 22px;
+    background: var(--surface-soft, #FAF9F8);
+    border: 1px solid var(--border, #ECE9E6);
+    border-radius: 13px;
+    text-align: center;
+}
+
+.detected-emotion span {
+    color: var(--text-secondary, #85858D);
+    font-size: 12px;
+}
+
+.detected-emotion h2 {
+    margin: 12px 0 0;
+    color: #A58BBE;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.confidence-section {
+    margin-top: 28px;
+}
+
+.confidence-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: var(--text-secondary, #85858D);
+    font-size: 12px;
+}
+
+.confidence-heading strong {
+    color: var(--text, #34463F);
+    font-size: 14px;
+}
+
+.confidence-track {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: var(--border, #ECE9E6);
+    border-radius: 20px;
+}
+
+.confidence-fill {
+    width: 0;
+    height: 100%;
+    background: #A58BBE;
+    border-radius: inherit;
+    transition: width 0.5s ease;
+}
+
+/* ========== Information Note ========== */
+
+.analysis-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 15px 18px;
+    color: var(--text-secondary, #85858D);
+    background: rgba(165, 139, 190, 0.08);
+    border: 1px solid rgba(165, 139, 190, 0.15);
+    border-radius: 12px;
+}
+
+.analysis-note > span {
+    flex-shrink: 0;
+    color: #A58BBE;
+    font-size: 17px;
+}
+
+.analysis-note p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* ========== Arabic RTL ========== */
+
+html[lang="ar"] .analysis-content {
+    direction: rtl;
+    text-align: right;
+}
+
+html[lang="ar"] .analysis-intro h2,
+html[lang="ar"] .analysis-intro p,
+html[lang="ar"] .card-heading,
+html[lang="ar"] .result-heading {
+    text-align: right;
+}
+
+html[lang="ar"] .analysis-textarea {
+    text-align: right;
+    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+}
+
+html[lang="ar"] .analysis-submit-button {
+    flex-direction: row;
+    white-space: nowrap;
+}
+
+html[lang="ar"] .analysis-note {
+    direction: rtl;
+}
+
+/* ========== Dark Theme ========== */
+
+html[data-theme="dark"] .analysis-input-card,
+html[data-theme="dark"] .analysis-result-card {
+    background: var(--surface, #22222B);
+    border-color: var(--border, #383641);
+}
+
+html[data-theme="dark"] .analysis-textarea,
+html[data-theme="dark"] .detected-emotion {
+    background: var(--surface-soft, #292832);
+    border-color: var(--border, #383641);
+}
+
+html[data-theme="dark"] .input-language-label,
+html[data-theme="dark"] .result-status,
+html[data-theme="dark"] .result-empty-icon {
+    color: #C0A9D8;
+    background: #34303F;
+}
+
+html[data-theme="dark"] .analysis-note {
+    background: rgba(182, 155, 207, 0.08);
+    border-color: rgba(182, 155, 207, 0.16);
+}
+
+/* ========== Responsive ========== */
+
+@media (max-width: 950px) {
+    .analysis-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .analysis-result-card {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 620px) {
+    .analysis-content {
+        padding: 24px 16px;
+    }
+
+    .analysis-input-card,
+    .analysis-result-card {
+        padding: 19px;
+        border-radius: 15px;
+    }
+
+    .analysis-intro h2 {
+        font-size: 23px;
+    }
+
+    .card-heading,
+    .result-heading {
+        flex-wrap: wrap;
+    }
+
+    .analysis-textarea {
+        min-height: 190px;
+    }
+}

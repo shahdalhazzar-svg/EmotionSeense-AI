@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F7F5">
+
+    <title>EmotionSense AI | Create Account</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/register.css">
+    <script>
+    (function(){try{var u=JSON.parse(sessionStorage.getItem('emotionSenseUser')||'null'),s=u&&u.id!==undefined&&u.id!==null&&u.id!==''?'_'+u.id:'';var l=localStorage.getItem('emotionSenseLanguage'+s),t=localStorage.getItem('emotionSenseTheme'+s),d=document.documentElement;d.dataset.theme=t==='dark'?'dark':'light';d.lang=l==='ar'?'ar':'en';d.dir=d.lang==='ar'?'rtl':'ltr';}catch(e){var d=document.documentElement;d.dataset.theme='light';d.lang='en';d.dir='ltr';}})();
+    </script>
+</head>
+
+<body>
+
+    <main class="register-page">
+
+        <section class="register-card">
+
+            <!-- Topbar -->
+            <header class="register-topbar">
+
+                <a href="../index.html" class="register-brand">
+                    <span class="register-brand-icon">✦</span>
+
+                    <span class="register-brand-text">
+                        <strong>EmotionSense AI</strong>
+                        <small>EMOTION INTELLIGENCE</small>
+                    </span>
+                </a>
+
+                <div class="register-tools">
+                    <button type="button"
+                            class="language-button"
+                            data-language-toggle>
+                        العربية
+                    </button>
+
+                    <button type="button"
+                            class="theme-button"
+                            data-theme-toggle
+                            aria-label="Toggle color theme">
+                        ☾
+                    </button>
+                </div>
+
+            </header>
+
+            <!-- Heading -->
+            <section class="register-heading">
+
+                <span class="register-eyebrow" data-i18n="registerEyebrow">
+                    GET STARTED
+                </span>
+
+                <h1 data-i18n="registerTitle">
+                    Create your account.
+                </h1>
+
+                <p data-i18n="registerSubtitle">
+                    Join EmotionSense AI and start exploring emotional insights.
+                </p>
+
+            </section>
+
+            <!-- Registration Form -->
+            <form id="registerForm" novalidate>
+
+                <div class="register-field">
+
+                    <label for="fullName" data-i18n="fullName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        data-i18n-placeholder="fullNamePlaceholder"
+                        autocomplete="name"
+                        minlength="2"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <div class="register-field">
+
+                    <label for="registerEmail" data-i18n="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        name="email"
+                        placeholder="name@example.com"
+                        data-i18n-placeholder="emailPlaceholder"
+                        autocomplete="email"
+                        maxlength="254"
+                        required
+                    >
+
+                </div>
+
+                <div class="register-field">
+
+                    <label for="registerPassword" data-i18n="password">
+                        Password
+                    </label>
+
+                    <div class="register-password-field">
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            name="password"
+                            placeholder="Create a password"
+                            data-i18n-placeholder="createPasswordPlaceholder"
+                            autocomplete="new-password"
+                            minlength="8"
+                            maxlength="128"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="register-password-toggle"
+                            data-password-target="registerPassword"
+                            data-i18n="showPassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                    <small class="password-hint" data-i18n="passwordHint">
+                        Use at least 8 characters.
+                    </small>
+
+                </div>
+
+                <div class="register-field">
+
+                    <label for="confirmPassword" data-i18n="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <div class="register-password-field">
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Enter your password again"
+                            data-i18n-placeholder="confirmPasswordPlaceholder"
+                            autocomplete="new-password"
+                            minlength="8"
+                            maxlength="128"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="register-password-toggle"
+                            data-password-target="confirmPassword"
+                            data-i18n="showPassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Terms -->
+                <label class="terms-option" for="acceptTerms">
+
+                    <input
+                        type="checkbox"
+                        id="acceptTerms"
+                        name="acceptTerms"
+                        required
+                    >
+
+                    <span data-i18n="acceptTerms">
+                        I agree to the Terms and Conditions.
+                    </span>
+
+                </label>
+
+                <!-- Message -->
+                <p id="registerMessage"
+                   class="register-message"
+                   role="alert"
+                   aria-live="polite"
+                   hidden>
+                </p>
+
+                <!-- Submit -->
+                <button type="submit"
+                        id="registerSubmitButton"
+                        class="register-submit-button">
+
+                    <span data-i18n="createAccount">
+                        Create Account
+                    </span>
+
+                    <span class="register-arrow" aria-hidden="true">→</span>
+
+                </button>
+
+            </form>
+
+            <!-- Login Link -->
+            <div class="register-login-link">
+
+                <span data-i18n="alreadyAccount">
+                    Already have an account?
+                </span>
+
+                <a href="../index.html" data-i18n="signIn">
+                    Sign In
+                </a>
+
+            </div>
+
+            <footer class="register-footer" data-i18n="tagline">
+                Intelligent insights. Meaningful understanding.
+            </footer>
+
+        </section>
+
+        <!-- Visual Panel -->
+        <aside class="register-visual-panel">
+
+            <div class="register-visual-content">
+
+                <span class="register-visual-label"
+                      data-i18n="registerVisualLabel">
+                    YOUR JOURNEY STARTS HERE
+                </span>
+
+                <h2 data-i18n="registerVisualTitle">
+                    Understand emotions.<br>
+                    Discover deeper meaning.
+                </h2>
+
+                <p data-i18n="registerVisualDescription">
+                    Explore emotional patterns and transform text into meaningful insights.
+                </p>
+
+                <div class="register-emotion-tags">
+                    <span data-i18n="joy">✦ Joy</span>
+                    <span data-i18n="sadness">Sadness</span>
+                    <span data-i18n="anger">Anger</span>
+                </div>
+
+            </div>
+
+            <div class="register-visual-decoration">✧</div>
+
+        </aside>
+
+    </main>
+
+    <script src="../js/services/api.js"></script>
+    <script src="../js/utils/translations.js"></script>
+    <script src="../js/utils/preferences.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/pages/register.js"></script>
+
+</body>
+</html>

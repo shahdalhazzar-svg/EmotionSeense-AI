@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F7F5">
+
+    <title>EmotionSense AI | Text Analysis</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/workspace.css">
+    <link rel="stylesheet" href="../css/analysis.css">
+    <script>
+    (function(){try{var u=JSON.parse(sessionStorage.getItem('emotionSenseUser')||'null'),s=u&&u.id!==undefined&&u.id!==null&&u.id!==''?'_'+u.id:'';var l=localStorage.getItem('emotionSenseLanguage'+s),t=localStorage.getItem('emotionSenseTheme'+s),d=document.documentElement;d.dataset.theme=t==='dark'?'dark':'light';d.lang=l==='ar'?'ar':'en';d.dir=d.lang==='ar'?'rtl':'ltr';}catch(e){var d=document.documentElement;d.dataset.theme='light';d.lang='en';d.dir='ltr';}})();
+    </script>
+</head>
+
+<body class="dashboard-page" data-page="analysis">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+<a href="dashboard.html" class="dashboard-brand"><span class="brand-mark">E</span><span><strong>EmotionSense</strong><small>AI PLATFORM</small></span></a>
+<div class="sidebar-section-label" data-i18n="workspace">WORKSPACE</div><nav class="sidebar-nav"><a href="dashboard.html" class="nav-link "><span class="nav-icon">⌂</span><span data-i18n="dashboard">Dashboard</span></a><a href="analysis.html" class="nav-link "><span class="nav-icon">✧</span><span data-i18n="textAnalysis">Text Analysis</span></a><a href="bulk-analysis.html" class="nav-link "><span class="nav-icon">▤</span><span data-i18n="batchAnalysis">Batch Analysis</span></a><a href="analytics.html" class="nav-link "><span class="nav-icon">◫</span><span data-i18n="analytics">Analytics</span></a><a href="analysis_history.html" class="nav-link "><span class="nav-icon">◷</span><span data-i18n="history">Analysis History</span></a><a href="reports.html" class="nav-link "><span class="nav-icon">▧</span><span data-i18n="reports">Reports</span></a><a href="profile.html" class="nav-link "><span class="nav-icon">◉</span><span data-i18n="profile">Profile</span></a></nav>
+<div class="sidebar-section-label settings-label" data-admin-section hidden data-i18n="adminSection">ADMINISTRATION</div><nav class="sidebar-nav"><a href="users_management.html" class="nav-link" data-admin-only hidden><span class="nav-icon">♙</span><span data-i18n="adminUsers">Users Management</span></a><a href="datasets_management.html" class="nav-link" data-admin-only hidden><span class="nav-icon">▦</span><span data-i18n="adminDatasets">Datasets</span></a><a href="model_center.html" class="nav-link" data-admin-only hidden><span class="nav-icon">✧</span><span data-i18n="adminModels">Model Center</span></a><a href="activity_logs.html" class="nav-link" data-admin-only hidden><span class="nav-icon">◷</span><span data-i18n="adminActivity">Activity Logs</span></a></nav>
+<div class="sidebar-section-label settings-label" data-i18n="preferences">PREFERENCES</div><nav class="sidebar-nav"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span><span data-i18n="settings">Settings</span></a></nav>
+<div class="sidebar-bottom"><div class="sidebar-user"><div class="user-avatar" data-avatar>N</div><div class="user-details"><strong data-user-name>Account</strong><small data-user-role>Analyst</small></div></div><button class="signout-link" type="button" data-logout>↪ <span data-i18n="signOut">Sign Out</span></button></div>
+</aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+
+                <div class="topbar-heading">
+
+                    <p class="topbar-breadcrumb">
+                        EmotionSense AI
+                        <span>/</span>
+                        <span data-i18n="textAnalysis">Text Analysis</span>
+                    </p>
+
+                    <h1 data-i18n="textAnalysis">Text Analysis</h1>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        type="button"
+                        class="topbar-button language-toggle"
+                        data-language-toggle>
+                        العربية
+                    </button>
+
+                    <button
+                        type="button"
+                        class="topbar-button theme-toggle"
+                        data-theme-toggle
+                        aria-label="Toggle color theme">
+                        ☾
+                    </button>
+
+                </div>
+
+            </header>
+
+            <section class="analysis-content">
+
+                <div class="analysis-intro">
+
+                    <span class="section-eyebrow">
+                        EMOTION INTELLIGENCE
+                    </span>
+
+                    <h2 data-i18n="analysisPageTitle">
+                        Understand the emotion behind every text.
+                    </h2>
+
+                    <p data-i18n="analysisPageDescription">
+                        Enter a piece of text and let EmotionSense AI
+                        identify the emotion expressed within it.
+                    </p>
+
+                </div>
+
+                <div class="analysis-workspace">
+
+                    <div class="analysis-input-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <h3 data-i18n="inputTextTitle">
+                                    Enter your text
+                                </h3>
+
+                                <p data-i18n="inputTextDescription">
+                                    Write or paste the text you want to analyze.
+                                </p>
+                            </div>
+
+                            <span
+                                class="input-language-label"
+                                data-i18n="multilingual">
+                                Multilingual
+                            </span>
+
+                        </div>
+
+                        <textarea
+                            id="analysisText"
+                            class="analysis-textarea"
+                            placeholder="Type or paste your text here..."
+                            data-i18n-placeholder="analysisPlaceholder"
+                            maxlength="5000"
+                            dir="auto"></textarea>
+
+                        <div class="input-footer">
+
+                            <span id="characterCount">
+                                0 / 5000
+                            </span>
+
+                            <button
+                                type="button"
+                                id="clearTextButton"
+                                class="clear-text-button"
+                                data-i18n="clearText">
+                                Clear text
+                            </button>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            id="analyzeButton"
+                            class="primary-button analysis-submit-button">
+
+                            <span class="button-icon">✧</span>
+
+                            <span
+                                class="button-text"
+                                data-i18n="analyzeNow">
+                                Analyze Emotion
+                            </span>
+
+                            <span class="button-arrow">→</span>
+
+                        </button>
+
+                    </div>
+
+                    <div class="analysis-result-card">
+
+                        <div class="result-heading">
+
+                            <div>
+                                <h3 data-i18n="analysisResult">
+                                    Analysis Result
+                                </h3>
+
+                                <p data-i18n="resultDescription">
+                                    Your detected emotion will appear here.
+                                </p>
+                            </div>
+
+                            <span class="result-status" id="resultStatus" data-i18n="waiting">
+                                Waiting
+                            </span>
+
+                        </div>
+
+                        <div class="result-empty" id="resultEmpty">
+
+                            <div class="result-empty-icon">✧</div>
+
+                            <h4 data-i18n="noResultTitle">
+                                No analysis yet
+                            </h4>
+
+                            <p data-i18n="noResultDescription">
+                                Enter your text and start an analysis
+                                to see the results.
+                            </p>
+
+                        </div>
+
+                        <div class="result-output" id="resultOutput" hidden>
+
+                            <div class="detected-emotion">
+
+                                <span data-i18n="detectedEmotion">
+                                    Detected Emotion
+                                </span>
+
+                                <h2 id="detectedEmotion">—</h2>
+
+                            </div>
+
+                            <div class="confidence-section">
+
+                                <div class="confidence-heading">
+
+                                    <span data-i18n="confidence">
+                                        Confidence
+                                    </span>
+
+                                    <strong id="confidenceValue">—</strong>
+
+                                </div>
+
+                                <div class="confidence-track">
+
+                                    <div
+                                        class="confidence-fill"
+                                        id="confidenceFill">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="analysis-note">
+
+                    <span>ⓘ</span>
+
+                    <p data-i18n="analysisNote">
+                        Predictions are generated by the active local six-class model. Results describe the text only and are not a diagnosis.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+
+                <span>EmotionSense AI</span>
+
+                <span data-i18n="footerTagline">
+                    Understand emotions through intelligence.
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="../js/services/api.js"></script>
+    <script src="../js/utils/translations.js"></script>
+    <script src="../js/utils/preferences.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/pages/analysis.js"></script>
+
+    <script src="../js/app-pages.js"></script>
+</body>
+</html>

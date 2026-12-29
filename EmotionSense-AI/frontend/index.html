@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F7F5">
+    <title>EmotionSense AI | Sign In</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/login-auth.css">
+    <script>
+    (function(){try{var u=JSON.parse(sessionStorage.getItem('emotionSenseUser')||'null'),s=u&&u.id!==undefined&&u.id!==null&&u.id!==''?'_'+u.id:'';var l=localStorage.getItem('emotionSenseLanguage'+s),t=localStorage.getItem('emotionSenseTheme'+s),d=document.documentElement;d.dataset.theme=t==='dark'?'dark':'light';d.lang=l==='ar'?'ar':'en';d.dir=d.lang==='ar'?'rtl':'ltr';}catch(e){var d=document.documentElement;d.dataset.theme='light';d.lang='en';d.dir='ltr';}})();
+    </script>
+</head>
+<body>
+
+    <main class="login-page">
+
+        <section class="login-card">
+
+            <div class="login-topbar">
+                <div class="brand">
+                    <div class="brand-icon">✦</div>
+                    <div>
+                        <h2>EmotionSense AI</h2>
+                        <p>EMOTION INTELLIGENCE</p>
+                    </div>
+                </div>
+
+                <div class="login-tools">
+                    <button type="button" id="languageButton"
+                            class="language-button" data-language-toggle>
+                        العربية
+                    </button>
+
+                    <button type="button" id="themeButton"
+                            class="theme-button" data-theme-toggle
+                            aria-label="Toggle color theme">
+                        ☾
+                    </button>
+                </div>
+            </div>
+
+            <div class="login-heading">
+                <span class="welcome" data-i18n="welcome">WELCOME BACK</span>
+                <h1 data-i18n="title">Understand emotions.<br>Discover insights.</h1>
+                <p data-i18n="subtitle">Sign in to continue your journey.</p>
+            </div>
+
+            <form id="loginForm" novalidate>
+
+                <label for="email" data-i18n="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="name@example.com"
+                    data-i18n-placeholder="emailPlaceholder"
+                    autocomplete="username"
+                    maxlength="254"
+                    required
+                >
+
+                <label for="password" data-i18n="password">Password</label>
+
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        data-i18n-placeholder="passwordPlaceholder"
+                        autocomplete="current-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="password-toggle"
+                        aria-label="Show password"
+                        data-i18n-aria="showPassword"
+                    >
+                        <span id="passwordToggleText" data-i18n="showPassword">
+                            Show
+                        </span>
+                    </button>
+                </div>
+
+                <div class="login-options">
+                    <button type="button" id="forgotPasswordButton"
+                            class="text-link" data-i18n="forgotPassword">
+                        Forgot password?
+                    </button>
+                </div>
+
+                <p id="loginMessage" class="form-message"
+                   role="alert" aria-live="polite" hidden></p>
+
+                <button type="submit" id="signInButton" class="signin-button">
+                    <span data-i18n="signIn">Sign In</span>
+                    <span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+
+            </form>
+
+            <div class="signup-prompt">
+                <span data-i18n="noAccount">Don't have an account?</span>
+                <a href="pages/register.html" data-i18n="createAccount">
+                    Create Account
+                </a>
+            </div>
+
+            <div class="login-footer" data-i18n="tagline">
+                Intelligent insights. Meaningful understanding.
+            </div>
+
+        </section>
+
+        <aside class="visual-panel">
+
+            <div class="visual-content">
+                <span class="visual-label" data-i18n="visualLabel">
+                    THE POWER OF UNDERSTANDING
+                </span>
+
+                <h2 data-i18n="visualTitle">
+                    Every emotion<br>tells a story.
+                </h2>
+
+                <p data-i18n="visualDescription">
+                    Transform words into meaningful emotional insights with intelligent text analysis.
+                </p>
+
+                <div class="emotion-tags">
+                    <span class="emotion-tag">
+                        <span class="emotion-emoji" aria-hidden="true">😊</span>
+                        <span data-i18n="joy">Joy</span>
+                    </span>
+                    <span class="emotion-tag">
+                        <span class="emotion-emoji" aria-hidden="true">😢</span>
+                        <span data-i18n="sadness">Sadness</span>
+                    </span>
+                    <span class="emotion-tag">
+                        <span class="emotion-emoji" aria-hidden="true">😠</span>
+                        <span data-i18n="anger">Anger</span>
+                    </span>
+                    <span class="emotion-tag">
+                        <span class="emotion-emoji" aria-hidden="true">😨</span>
+                        <span data-i18n="fear">Fear</span>
+                    </span>
+                    <span class="emotion-tag">
+                        <span class="emotion-emoji" aria-hidden="true">😮</span>
+                        <span data-i18n="surprise">Surprise</span>
+                    </span>
+                    <span class="emotion-tag">
+                        <span class="emotion-emoji" aria-hidden="true">😐</span>
+                        <span data-i18n="neutral">Neutral</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="visual-decoration">✧</div>
+
+        </aside>
+
+    </main>
+
+    <script src="js/utils/translations.js"></script>
+    <script src="js/utils/preferences.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
